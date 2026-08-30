@@ -1,59 +1,160 @@
-# MeroSHaCtIvItY
+# 🚢 Angular Tourism Booking Platform
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.10.
+A modern tourism and cruise booking web application built with **Angular, TypeScript, Bootstrap, and Firebase**.
 
-## Development server
+The platform is designed to showcase a complete tourism website experience, including tour discovery, tour details, user authentication, booking workflows, and payment interfaces.
 
-To start a local development server, run:
+## ✨ Features
+
+* 🏝️ Tourism & cruise listings
+* 🔎 Tour details pages
+* 📅 Tour date selection
+* 👨‍👩‍👧 Adults & children selection
+* 📝 Booking workflow
+* 🔐 User registration & login
+* 🔥 Firebase Authentication
+* 🗄️ Firestore database integration
+* 💳 Payment interface
+* 📱 Responsive design
+* 🧭 Angular routing
+* 🛡️ Route protection with authentication guards
+* 🖼️ Tourism image galleries
+* 🚢 Cruises, safaris, submarine tours and various activities
+
+## 🛠️ Technologies
+
+* Angular 19
+* TypeScript
+* Bootstrap 5
+* Angular Material
+* Firebase
+* Firebase Authentication
+* Cloud Firestore
+* RxJS
+* Font Awesome
+* Bootstrap Icons
+* Git & GitHub
+
+## 📂 Main Sections
+
+```text
+Home
+├── Cruises
+│   └── Cruise Details
+├── Safaris
+│   └── Safari Details
+├── Submarine
+│   └── Submarine Details
+├── Various Tours
+│   └── Tour Details
+├── Authentication
+│   ├── Login
+│   └── Register
+└── Payment
+```
+
+## 🔐 Authentication
+
+The application uses Firebase Authentication for user registration and login.
+
+Authenticated routes are protected using Angular route guards.
+
+## 📅 Booking System
+
+The booking workflow is designed to allow customers to:
+
+1. Browse available tours.
+2. Open tour details.
+3. Select a date.
+4. Select the number of adults and children.
+5. Submit a booking.
+6. Continue to the payment interface.
+
+## 💳 Payment
+
+The project includes a responsive payment interface designed for future payment gateway integration.
+
+The current architecture can be extended with services such as Stripe or other payment providers.
+
+## 📱 Responsive Design
+
+The website is designed to work across:
+
+* Desktop
+* Laptop
+* Tablet
+* Mobile
+
+## 🚀 Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/mario-2021/angular-tourism-booking.git
+```
+
+Navigate to the project:
+
+```bash
+cd angular-tourism-booking
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🏗️ Build
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Create a production build:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 📌 Project Status
 
-## Running unit tests
+This project is actively being developed and improved as a complete tourism booking platform.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Future improvements include:
 
-```bash
-ng test
-```
+* Complete booking management
+* Admin dashboard
+* Booking status management
+* Payment gateway integration
+* Email notifications
+* Customer profile
+* Advanced Firestore security rules
+* Performance optimization
+* SEO improvements
 
-## Running end-to-end tests
+## 👨‍💻 Developer
 
-For end-to-end (e2e) testing, run:
+**Mario Shawky**
 
-```bash
-ng e2e
-```
+Frontend Web Developer specializing in:
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+* Angular
+* TypeScript
+* JavaScript
+* HTML5
+* CSS3
+* Bootstrap
+* Firebase
 
-## Additional Resources
+---
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+⭐ If you find this project useful, feel free to explore the repository.
