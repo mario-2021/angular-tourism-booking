@@ -1,0 +1,242 @@
+<section class="payment-hero">
+  <div class="hero-overlay"></div>
+</section>
+
+<section class="payment-section">
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-lg-5">
+        <div class="summary-card">
+          <div class="summary-title">
+            <i class="bi bi-journal-check"></i>
+            <h2>
+              Booking Summary
+            </h2>
+          </div>
+          <img [src]="image" alt="" class="booking-image">
+          <h3>
+            {{ title }}
+          </h3>
+          <div class="booking-info">
+            <div>
+              <i class="bi bi-calendar3"></i>
+              <span>{{ date | date:'dd MMMM yyyy' }}</span>
+            </div>
+            <div>
+              <i class="bi bi-person"></i>
+              <span>{{ quantity }} Adults</span>
+            </div>
+            <div class="booking-info-item children-allowed" *ngIf="childrenAllowed; else childrenNotAllowed">
+              <i class="bi bi-emoji-smile"></i>
+              <span>
+                Kids age 2–12
+                <b class="free-child">FREE</b>
+              </span>
+            </div>
+            <ng-template #childrenNotAllowed>
+              <div class="booking-info-item children-not-allowed">
+                <i class="bi bi-person-x"></i>
+                <span>
+                  Children are not allowed on this trip
+                </span>
+              </div>
+            </ng-template>
+            <div>
+              <i class="bi bi-clock"></i>
+              <span>{{ duration }}</span>
+            </div>
+          </div>
+          <hr>
+          <div class="total-row">
+            <strong>
+              Total Price
+            </strong>
+            <strong>
+              ${{ amount }}
+            </strong>
+          </div>
+          <div class="cancellation-box">
+            <i class="bi bi-shield-check"></i>
+            <div>
+              <strong>
+                Free Cancellation
+              </strong>
+              <p>
+                Cancel up to 24 hours before your trip
+                and get a full refund.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="payment-card">
+          <div class="payment-title">
+            <div class="title-icon"> <i class="bi bi-credit-card"></i> </div>
+            <div class="title-content">
+              <h2>Payment Details</h2>
+              <p> <i class="bi bi-lock-fill"></i> All transactions are secure and encrypted. </p>
+            </div>
+          </div>
+          <hr>
+          <div class="form-group">
+            <label>
+              Cardholder Name
+            </label>
+            <div class="input-wrapper">
+              <i class="bi bi-person"></i>
+              <input type="text" class="form-control" placeholder="Name on card" [(ngModel)]="cardholderName">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>
+              Card Number
+            </label>
+            <div class="input-wrapper">
+              <i class="bi bi-credit-card"></i>
+              <input type="text" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19"
+                [value]="cardNumber" (input)="formatCardNumber($event)">
+              <div class="card-brands">
+                <div class="card-brand visa-brand">
+                  <span>VISA</span>
+                </div>
+                <div class="card-brand mastercard-brand">
+                  <span class="mc-circle mc-red"></span>
+                  <span class="mc-circle mc-orange"></span>
+                </div>
+                <div class="card-brand amex-brand">
+                  <span>AMEX</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>
+                  Expiry Date
+                </label>
+                <div class="input-wrapper">
+                  <i class="bi bi-calendar3"></i>
+                  <input type="text" class="form-control" placeholder="MM / YY" maxlength="5" [value]="expiryDate"
+                    (input)="formatExpiry($event)">
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>
+                  CVV
+                </label>
+                <div class="input-wrapper">
+                  <i class="bi bi-lock"></i>
+                  <input type="password" class="form-control" placeholder="123" maxlength="4" [(ngModel)]="cvv">
+                  <i class="bi bi-question-circle cvv-help"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="save-card">
+            <input type="checkbox" id="saveCard">
+            <label for="saveCard">
+              Save card for faster booking next time
+            </label>
+          </div>
+          <button type="button" class="btn-pay" (click)="payNow()">
+            <i class="bi bi-lock-fill"></i>
+            Pay Now – ${{ amount }}
+          </button>
+          <div class="payment-note">
+            <i class="bi bi-shield-check"></i>
+            You won't be charged until you review your booking
+            on the next step.
+          </div>
+          <div class="accepted">
+            <div class="accepted-title">
+              <span></span>
+              <strong>WE ACCEPT</strong>
+              <span></span>
+            </div>
+            <div class="payment-methods">
+              <div class="payment-logo">
+                <img src="assets/Images/payment/visa.png" alt="Visa">
+              </div>
+              <div class="payment-logo">
+                <img src="assets/Images/payment/masterCard.png" alt="Mastercard">
+              </div>
+              <div class="payment-logo">
+                <img src="assets/Images/payment/Amex.png" alt="American Express">
+              </div>
+              <div class="payment-logo">
+                <img src="assets/Images/payment/Mada.png" alt="Mada">
+              </div>
+              <div class="payment-logo">
+                <img src="assets/Images/payment/paypal.png" alt="PayPal">
+              </div>
+            </div>
+          </div>
+          <div class="secure-box">
+            <i class="bi bi-lock-fill"></i>
+            <div>
+              <strong>
+                Secure Payment
+              </strong>
+              <p>
+                Your payment information is encrypted and secure.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="features-card">
+      <div class="feature">
+        <i class="bi bi-headset"></i>
+        <div>
+          <strong>
+            24/7 Customer Support
+          </strong>
+          <span>
+            We are here to help you anytime.
+          </span>
+        </div>
+      </div>
+      <div class="feature">
+        <i class="bi bi-shield-check"></i>
+        <div>
+          <strong>
+            Best Price Guarantee
+          </strong>
+          <span>
+            We guarantee you'll get the best price.
+          </span>
+        </div>
+      </div>
+      <div class="feature">
+        <i class="bi bi-lock"></i>
+        <div>
+          <strong>
+            Secure Booking
+          </strong>
+          <span>
+            Your data is 100% safe and secure.
+          </span>
+        </div>
+      </div>
+      <div class="feature">
+        <i class="bi bi-hand-thumbs-up"></i>
+        <div>
+          <strong>
+            Trusted by Travelers
+          </strong>
+          <span>
+            Thousands of travelers trust us every day.
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

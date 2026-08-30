@@ -1,0 +1,37 @@
+<div class="cruises">
+  <div class="uk-inline">
+    <img [src]="cruiseImg" width="1800" height="1200" alt="">
+    <div class="uk-overlay uk-overlay-default uk-position-center rounded-5">
+      <h1 class="fw-bold cruiseH1">Welcome to our Cruises Page</h1>
+    </div>
+  </div>
+</div>
+<div class="container-fluid">
+  <div class="cruisesinfo m-3 p-3">
+    <p class="fw-semibold fs-5 lh-base p-1 m-0">
+      Hurghada is a popular Red Sea destination known for its vibrant marine life,
+      excellent diving and snorkeling opportunities, and island-hopping tours.
+      It offers a variety of activities, including exploring coral reefs teeming with
+      fish and other marine life, and visiting islands like Giftun Island. Hurghada
+      also boasts a large aquarium and a marine
+    </p>
+    <div class="row row-cols-1 row-cols-md-2 g-4 mt-3 mb-3">
+      <div class="col" *ngFor="let cruise of cruises; let i = index">
+        <div class="card">
+          <img [src]="cruise.image" (click)="openCruiseDialog(i )" class="card-img-top" style="cursor: pointer;" />
+          <div class="card-body">
+            <h5 class="card-title">{{ cruise.title }}</h5>
+            <p class="card-text">
+              {{ cruise.description }}
+            </p>
+            <div class="details">
+              <button type="button" class="btn btn-primary detailsBtn" (click)="openCruiseDetails(cruise)">
+                <i class="bi bi-info-circle me-2"></i>
+                Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

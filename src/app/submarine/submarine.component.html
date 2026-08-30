@@ -1,0 +1,37 @@
+<div class="submarine">
+  <div class="uk-inline">
+    <img [src]="submarineImg" width="1800" height="1200" alt="">
+    <div class="uk-overlay uk-overlay-default uk-position-center rounded-5">
+      <h1 class="fw-bold submarineH1">Welcome to our Submarines Page</h1>
+    </div>
+  </div>
+</div>
+<div class="container-fluid">
+  <div class="submarineinfo m-3 p-3">
+    <p class="fw-semibold fs-5 lh-base p-1 m-0">
+      Discover the fascinating underwater world of the Red Sea without getting wet! Submarine tours in Hurghada offer a
+      unique opportunity to explore colorful coral reefs, tropical fish, and incredible marine life from the comfort of
+      a specially designed underwater vessel. These tours are perfect for families, couples, and anyone who wants to
+      experience the beauty of the Red Sea in a relaxing and safe way.
+    </p>
+    <div class="row row-cols-1 row-cols-md-2 g-4 mt-3 mb-3">
+      <div class="col" *ngFor="let submarine of submarines; let i = index">
+        <div class="card">
+          <img [src]="submarine.image" (click)="opensubmarineDialog(i )" class="card-img-top"
+            style="cursor: pointer;" />
+          <div class="card-body">
+            <h5 class="card-title">{{ submarine.title }}</h5>
+            <p class="card-text">
+              {{ submarine.description }}
+            </p>
+            <div class="details">
+              <button type="button" class="btn btn-primary detailsBtn" (click)="openSubmarineDetails(submarine)">
+                <i class="bi bi-info-circle me-2"></i>
+                Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

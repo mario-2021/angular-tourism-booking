@@ -1,0 +1,36 @@
+<div class="safaris">
+  <div class="uk-inline">
+    <img [src]="safarisImg" width="1800" height="1200" alt="">
+    <div class="uk-overlay uk-overlay-default uk-position-center rounded-5">
+      <h1 class="fw-bold cruiseH1">Welcome to our Safaris Page</h1>
+    </div>
+  </div>
+</div>
+<div class="container-fluid">
+  <div class="safarisinfo m-3 p-3">
+    <p class="fw-semibold fs-5 lh-base p-1 m-0">
+      Hurghada desert safari programs typically range from short 2-hour ATV rides to comprehensive 5-to-6-hour Super
+      Safaris. Most standard programs include hotel transfers, quad biking, dune buggy
+      drives, 4x4 jeep rides, camel rides, a Bedouin village visit with local tea, an open-air BBQ dinner, and live
+      oriental or folkloric shows.
+    </p>
+    <div class="row row-cols-1 row-cols-md-2 g-4 mt-3 mb-3">
+      <div class="col" *ngFor="let safari of safaris; let i = index">
+        <div class="card">
+          <img [src]="safari.image" (click)="openSafariDialog(i)" class="card-img-top" style="cursor: pointer;" />
+          <div class="card-body">
+            <h5 class="card-title">{{ safari.title }}</h5>
+            <p class="card-text">
+              {{ safari.description }}
+            </p>
+            <div class="details">
+              <button type="button" class="btn btn-primary detailsBtn" (click)="openSafariDetails(safari)">
+                <i class="bi bi-info-circle me-2"></i>
+                Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

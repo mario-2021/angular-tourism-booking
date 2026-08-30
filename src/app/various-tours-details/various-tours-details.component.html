@@ -1,0 +1,238 @@
+<div class="various-details-page">
+
+  <div class="container pt-4">
+    <button type="button" class="btn back-btn" (click)="goBack()">
+      <i class="bi bi-arrow-left me-2"></i>
+      Back to various
+    </button>
+  </div>
+
+  <div class="container py-4" *ngIf="variousItem">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="main-image-wrapper">
+          <img [src]="selectedImage" [alt]="variousItem.title" class="main-various-image">
+          <div class="image-overlay">
+            <h1>
+              {{ variousItem.title }}
+            </h1>
+            <p>
+              Explore the beauty of the Red Sea
+            </p>
+          </div>
+
+          <button type="button" class="favorite-btn">
+            <i class="bi bi-heart"></i>
+          </button>
+
+          <button type="button" class="gallery-arrow arrow-left" (click)="previousImage()">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+
+          <button type="button" class="gallery-arrow arrow-right" (click)="nextImage()">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="thumbnail-container">
+          <div class="thumbnail" *ngFor="let image of variousItem.gallery; let i = index"
+            [class.active]="selectedImage === image" (click)="selectImage(image, i)">
+            <img [src]="image" [alt]="variousItem.title">
+          </div>
+        </div>
+
+        <div class="about-section mt-4">
+          <h2>
+            About {{ variousItem.title }}
+          </h2>
+          <p>
+            {{ variousItem.description }}
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <i class="bi bi-clock"></i>
+            <div>
+              <small>Duration</small>
+              <strong>
+                {{ variousItem.duration }}
+              </strong>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <i class="bi bi-people"></i>
+            <div>
+              <small>Group Size</small>
+              <strong>
+                Up to 8 people
+              </strong>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <i class="bi bi-person-badge"></i>
+            <div>
+              <small>Tour Guide</small>
+              <strong>
+                Russian & German & French & English
+              </strong>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <i class="bi bi-calendar-check"></i>
+            <div>
+              <small>Cancellation</small>
+              <strong>
+                Up to 24 hours
+              </strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="booking-card">
+          <h2 class="booking-title">
+            {{ variousItem.title }}
+          </h2>
+          <div class="rating mb-3">
+            <span class="stars">
+              ★★★★★
+            </span>
+            <strong>
+              4.9
+            </strong>
+            <span class="reviews">
+              (358 reviews)
+            </span>
+          </div>
+          <p class="booking-description">
+            {{ variousItem.shortDescription }}
+          </p>
+
+          <hr>
+
+          <div class="tour-info">
+            <div class="info-row">
+              <div class="info-label">
+                <i class="bi bi-clock"></i>
+                <span>Duration</span>
+              </div>
+              <strong>
+                {{ variousItem.duration }}
+              </strong>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">
+                <i class="bi bi-people"></i>
+                <span>Type</span>
+              </div>
+              <strong>
+                Shared Tour
+              </strong>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">
+                <i class="bi bi-geo-alt"></i>
+                <span>Pickup</span>
+              </div>
+              <strong>
+                From your hotel
+              </strong>
+            </div>
+
+
+
+            <hr>
+
+            <div class="price-section">
+              <span>
+                Price per person
+              </span>
+              <div class="price">
+                ${{ variousItem.price }}
+              </div>
+            </div>
+
+            <div class="booking-field">
+              <label>
+                Select Date
+              </label>
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>
+                  Choose a date
+                </mat-label>
+                <input matInput [matDatepicker]="picker" [(ngModel)]="variousItem.date"
+                  [matDatepickerFilter]="disableDates">
+                <mat-datepicker-toggle matIconSuffix [for]="picker">
+                </mat-datepicker-toggle>
+                <mat-datepicker #picker>
+                </mat-datepicker>
+              </mat-form-field>
+            </div>
+
+            <div class="booking-field">
+              <label>
+                Number of People
+              </label>
+              <div class="quantity-control">
+                <button type="button" (click)="decreaseQuantity()" [disabled]="variousItem.quantity <= 1">
+                  <i class="bi bi-dash"></i>
+                </button>
+                <span>
+                  {{ variousItem.quantity }}
+                </span>
+                <button type="button" (click)="increaseQuantity()">
+                  <i class="bi bi-plus"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="total-row">
+              <span>
+                Total
+              </span>
+              <strong>
+                ${{ getTotal() }}
+              </strong>
+            </div>
+
+            <button type="button" class="book-btn" [disabled]="!variousItem.date" (click)="bookVarious()">
+              <i class="bi bi-cart3 me-2"></i>
+              Book Now
+            </button>
+
+            <div class="secure-booking">
+              <i class="bi bi-shield-check"></i>
+              <span>
+                Secure booking • Instant confirmation
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container text-center py-5" *ngIf="!variousItem">
+      <div class="not-found">
+        <i class="bi bi-compass"></i>
+
+        <h2>
+          various not found
+        </h2>
+
+        <p>
+          The various you're looking for doesn't exist.
+        </p>
+
+        <button class="btn btn-primary" (click)="goBack()">
+          Back to various
+        </button>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,62 @@
+<nav class="navbar navbar-expand-lg navfix">
+  <div class="container-fluid px-3 px-lg-4">
+    <a class="navbar-brand" routerLink="/">
+      <img [src]="imageUrl" class="d-block w-50 rounded-circle" style="height: fit-content;">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 fs-5 p-3">
+        <li class="nav-item m-2 fw-semibold">
+          <a class="nav-link text-decoration-none text-center navItem" routerLink="/">Home</a>
+        </li>
+        <li class="nav-item m-2 fw-semibold">
+          <a class="nav-link text-decoration-none text-center navItem" routerLink="/about">About</a>
+        </li>
+        <li class="nav-item m-2 fw-semibold">
+          <a class="nav-link text-decoration-none text-center navItem" routerLink="/cruises">Cruises</a>
+        </li>
+        <li class="nav-item m-2 fw-semibold">
+          <a class="nav-link text-decoration-none text-center navItem" routerLink="/Submarine">Submarine</a>
+        </li>
+        <li class="nav-item m-2 fw-semibold">
+          <a class="nav-link text-decoration-none text-center navItem" routerLink="/safaris">Safaris</a>
+        </li>
+        <li class="nav-item m-2 fw-semibold">
+          <a class="nav-link text-decoration-none text-center navItem" routerLink="/various">Various trips</a>
+        </li>
+      </ul>
+      <div class="user-area">
+        <ng-container *ngIf="userProfile$ | async as profile; else loggedOut">
+          <div class="user-info">
+            <div class="user-avatar">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <div class="user-name">
+              <small>Welcome</small>
+              <strong>{{ profile.firstName }}</strong>
+            </div>
+            <button type="button" class="logout-btn" (click)="logout()" title="Logout">
+              <i class="bi bi-box-arrow-right"></i>
+            </button>
+          </div>
+        </ng-container>
+
+        <ng-template #loggedOut>
+          <div class="auth-buttons">
+            <a routerLink="/login" class="login-btn">
+              <i class="bi bi-box-arrow-in-right"></i>
+              Login
+            </a>
+            <a routerLink="/register" class="register-btn">
+              <i class="bi bi-person-plus"></i>
+              Register
+            </a>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</nav>

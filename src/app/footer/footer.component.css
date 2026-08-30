@@ -1,0 +1,58 @@
+.footer {
+  background-color: #273f4f;
+}
+.footer .logo {
+  border: 1px solid black;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+}
+.footer .copyright a {
+  color: #fe7743;
+}
+.footer .copyright a span {
+  color: #efeeea;
+  font-weight: 600;
+}
+.footer .copyright a span:hover {
+  color: #fe7743;
+}
+.footer .headName {
+  color: #efeeea;
+}
+.footer .links a {
+  color: #efeeea;
+}
+.footer .links a:hover {
+  color: #fe7743;
+}
+.footer .contact .mail {
+  background-color: #fe7743;
+  color: #283f4e;
+  font-weight: 600;
+  font-size: 18px;
+}
+.footer .contact .mail:hover {
+  background-color: #efeeea;
+  color: #fe7743;
+}
+.footer .facebook,
+.footer .tiktok,
+.footer .instagram,
+.footer .linkedin,
+.footer .Whatsapp,
+.footer .Phone {
+  /* background-color: #1877f2; */
+  color: #efeeea;
+  font-size: 25px;
+}
+.footer .facebook:hover,
+.footer .tiktok:hover,
+.footer .instagram:hover,
+.footer .linkedin:hover,
+.footer .Whatsapp:hover,
+.footer .Phone:hover {
+  color: #fe7743;
+}

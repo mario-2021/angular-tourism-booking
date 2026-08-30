@@ -1,0 +1,187 @@
+<div class="register-page">
+  <div class="register-container">
+    <div class="register-background"></div>
+    <div class="register-overlay"></div>
+    <div class="travel-content">
+      <div class="travel-logo">
+        <span class="logo-icon">✈</span>
+        <span>TRAVEL</span>
+      </div>
+      <h1>
+        START YOUR<br>
+        JOURNEY
+      </h1>
+      <h3>
+        Your next adventure<br>
+        begins here.
+      </h3>
+      <p>
+        Create your account and discover<br>
+        unforgettable experiences around Egypt<br>
+        and beyond.
+      </p>
+    </div>
+    <div class="register-card">
+      <div class="register-header">
+        <h2>
+          Create Account
+        </h2>
+        <p>
+          Join us and start exploring
+        </p>
+      </div>
+      <form (ngSubmit)="register()" #registerForm="ngForm">
+        <div class="name-row">
+          <div class="form-group">
+            <label for="firstName">
+              First Name
+            </label>
+            <input id="firstName" type="text" name="firstName" [(ngModel)]="firstName" placeholder="First name"
+              required>
+          </div>
+          <div class="form-group">
+            <label for="lastName">
+              Last Name
+            </label>
+            <input id="lastName" type="text" name="lastName" [(ngModel)]="lastName" placeholder="Last name" required>
+          </div>
+        </div>
+        <div class="personal-info-row">
+          <div class="row g-3">
+            <div class="form-group col-md-4 col-12">
+              <label for="nationality">
+                <i class="bi bi-globe2"></i>
+                Nationality
+              </label>
+              <div class="input-wrapper">
+                <select id="nationality" name="nationality" [(ngModel)]="nationality" required>
+                  <option value="" disabled>Select nationality</option>
+                  <option value="Egyptian">Egyptian</option>
+                  <option value="Russian">Russian</option>
+                  <option value="German">German</option>
+                  <option value="French">French</option>
+                  <option value="British">British</option>
+                  <option value="American">American</option>
+                  <option value="Italian">Italian</option>
+                  <option value="Spanish">Spanish</option>
+                  <option value="Polish">Polish</option>
+                  <option value="Other">Other</option>
+                </select>
+                <i class="bi bi-chevron-down select-icon"></i>
+              </div>
+            </div>
+            <div class="form-group col-md-4 col-12">
+              <label for="gender">
+                <i class="bi bi-person"></i>
+                Gender
+              </label>
+              <div class="input-wrapper">
+                <select id="gender" name="gender" [(ngModel)]="gender" required>
+                  <option value="" disabled>Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+                <i class="bi bi-chevron-down select-icon"></i>
+              </div>
+            </div>
+            <div class="form-group col-md-4 col-12">
+              <label for="age">
+                <i class="bi bi-calendar3"></i>
+                Age
+              </label>
+              <div class="input-wrapper">
+                <input id="age" type="number" name="age" [(ngModel)]="age" placeholder="Enter your age" min="18"
+                  max="100" required />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">
+            Email
+          </label>
+          <div class="input-wrapper">
+            <i class="bi bi-envelope"></i>
+            <input id="email" type="email" name="email" [(ngModel)]="email" placeholder="Enter your email" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="password">
+            Password
+          </label>
+          <div class="input-wrapper">
+            <i class="bi bi-lock"></i>
+            <input id="password" [type]="showPassword ? 'text' : 'password'" name="password" [(ngModel)]="password"
+              placeholder="Create a password" required>
+            <button type="button" class="password-toggle" (click)="togglePassword()">
+              <i class="bi" [class.bi-eye]="!showPassword" [class.bi-eye-slash]="showPassword"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword">
+            Confirm Password
+          </label>
+          <div class="input-wrapper">
+            <i class="bi bi-shield-lock"></i>
+            <input id="confirmPassword" [type]="showConfirmPassword ? 'text' : 'password'" name="confirmPassword"
+              [(ngModel)]="confirmPassword" placeholder="Confirm your password" required>
+            <button type="button" class="password-toggle" (click)="toggleConfirmPassword()">
+              <i class="bi" [class.bi-eye]="!showConfirmPassword" [class.bi-eye-slash]="showConfirmPassword"></i>
+            </button>
+          </div>
+        </div>
+        <div class="password-error" *ngIf="
+            confirmPassword &&
+            password !== confirmPassword
+          ">
+          <i class="bi bi-exclamation-circle me-1"></i>
+          Passwords do not match.
+        </div>
+        <div class="terms">
+          <label>
+            <input type="checkbox" name="terms" [(ngModel)]="acceptedTerms" required>
+            <span>
+              I agree to the
+              <a href="#">
+                Terms & Conditions
+              </a>
+              and
+              <a href="#">
+                Privacy Policy
+              </a>
+            </span>
+          </label>
+        </div>
+        <button type="submit" class="register-btn" [disabled]="
+            !registerForm.valid ||
+            password !== confirmPassword
+          ">
+          CREATE ACCOUNT
+        </button>
+        <div class="or-divider">
+          <span></span>
+          <strong>or</strong>
+          <span></span>
+        </div>
+        <button type="button" class="google-register">
+          <span class="google-logo">
+            G
+          </span>
+          <span>
+            Sign up with Google
+          </span>
+        </button>
+        <div class="login-text">
+          <span>
+            Already have an account?
+          </span>
+          <a routerLink="/login">
+            Sign In
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

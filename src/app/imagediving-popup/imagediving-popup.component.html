@@ -1,0 +1,18 @@
+
+
+<div class="gallery">
+  <img *ngFor="let img of divingImg; let i = index"
+    [src]="img"
+    (click)="openGallery(i)"
+    class="thumbnail" />
+</div>
+
+<!-- Popup Overlay -->
+<div class="popup-overlay" *ngIf="showPopup" (click)="closeGallery()">
+  <div class="popup-content" (click)="$event.stopPropagation()">
+    <img [src]="divingImg[currentIndex]" alt="Islands Image" />
+    <button (click)="prevImage()">‹</button>
+    <button (click)="nextImage()">›</button>
+    <button class="close" (click)="closeGallery()">×</button>
+  </div>
+</div>

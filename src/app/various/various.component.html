@@ -1,0 +1,40 @@
+<div class="various">
+  <div class="uk-inline">
+    <img [src]="variousImg" width="1800" height="1200" alt="">
+    <div class="uk-overlay uk-overlay-default uk-position-center rounded-5">
+      <h1 class="fw-bold variousH1">Welcome to our Various Page</h1>
+    </div>
+  </div>
+</div>
+<div class="container-fluid">
+  <div class="variousinfo m-3 p-3">
+    <h2 class="uk-text-center">Discover Egypt Through Unforgettable Journeys</h2>
+    <p class="fw-medium fs-6 lh-base p-1 m-0">
+      Explore the wonders of Egypt and experience a journey through thousands of years of history, culture, and
+      breathtaking landscapes. From the magnificent Pyramids of Giza and the fascinating Egyptian Museum to the ancient
+      temples and remarkable landmarks of Luxor and Aswan, every destination has a unique story to tell.
+
+      Whether you are looking for an exciting day trip, a cultural adventure, or a relaxing journey along the Nile, our
+      carefully selected tours offer unforgettable experiences for every traveler. Discover the treasures of ancient
+      Egypt, explore its iconic monuments, and create memories that will last a lifetime.
+    </p>
+    <div class="row row-cols-1 row-cols-md-2 g-4 mt-3 mb-3">
+      <div class="col" *ngFor="let various of variousTours; let i = index">
+        <div class="card">
+          <img [src]="various.image" (click)="openVariousDialog(i)" class="card-img-top" style="cursor: pointer;" />
+          <div class="card-body">
+            <h5 class="card-title">{{ various.title }}</h5>
+            <p class="card-text">
+              {{ various.description }}
+            </p>
+            <div class="details">
+              <button type="button" class="btn btn-primary detailsBtn" (click)="openVariousDetails(various)">
+                <i class="bi bi-info-circle me-2"></i>
+                Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

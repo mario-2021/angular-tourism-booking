@@ -1,0 +1,291 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 25px;
+  background: linear-gradient(135deg, #d9f2f8, #f8f4ef);
+}
+.login-container {
+  width: 100%;
+  max-width: 1270px;
+  height: 750px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
+}
+.login-background {
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/Images/Snorkeling/Snorkeling-Boat3.jpg");
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.01);
+  -webkit-transform: scale(1.01);
+  -moz-transform: scale(1.01);
+  -ms-transform: scale(1.01);
+  -o-transform: scale(1.01);
+}
+.login-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 43, 65, 0.62),
+    rgba(0, 50, 70, 0.15) 55%,
+    rgba(0, 0, 0, 0.12)
+  );
+}
+.travel-content {
+  position: absolute;
+  z-index: 2;
+  left: 9%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+}
+.travel-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 30px;
+}
+.logo-icon {
+  font-size: 27px;
+  transform: rotate(-10deg);
+}
+.travel-content h1 {
+  font-size: clamp(48px, 5vw, 72px);
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: -2px;
+  margin: 0 0 28px;
+  color: white;
+}
+.travel-content h3 {
+  font-size: 22px;
+  line-height: 1.35;
+  font-weight: 400;
+  margin-bottom: 16px;
+  color: white;
+}
+.travel-content p {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+.login-card {
+  position: absolute;
+  z-index: 3;
+  right: 6%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42%;
+  max-width: 505px;
+  min-height: 560px;
+  padding: 55px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+}
+.form-group {
+  margin-bottom: 22px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+}
+.input-wrapper {
+  position: relative;
+}
+.input-wrapper input {
+  width: 100%;
+  height: 53px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 6px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.96);
+  color: #333;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+.input-wrapper input::placeholder {
+  color: #999;
+}
+.input-wrapper input:focus {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+.password-toggle {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #777;
+  cursor: pointer;
+  font-size: 18px;
+}
+.forgot-password {
+  text-align: right;
+  margin-top: -7px;
+  margin-bottom: 27px;
+}
+.forgot-password a {
+  color: white;
+  font-size: 14px;
+  text-decoration: underline;
+}
+.sign-in-btn {
+  width: 100%;
+  height: 53px;
+  border: none;
+  border-radius: 5px;
+  background: #2789e8;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.sign-in-btn:hover {
+  background: #1478d7;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(39, 137, 232, 0.3);
+}
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 32px 0;
+  color: white;
+}
+.or-divider span {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.7);
+}
+.or-divider strong {
+  font-size: 15px;
+  font-weight: 400;
+}
+.google-login {
+  width: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+.google-logo {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  color: #4285f4;
+  font-size: 17px;
+  font-weight: 800;
+}
+.register-text {
+  margin-top: 30px;
+  text-align: center;
+  color: white;
+  font-size: 15px;
+}
+.register-text a {
+  margin-left: 5px;
+  color: white;
+  text-decoration: underline;
+  font-weight: 500;
+}
+@media (max-width: 992px) {
+  .login-page {
+    padding: 20px;
+  }
+  .login-container {
+    height: 700px;
+  }
+  .travel-content {
+    left: 6%;
+  }
+  .travel-content h1 {
+    font-size: 52px;
+  }
+  .login-card {
+    right: 4%;
+    width: 45%;
+    padding: 40px;
+  }
+}
+@media (max-width: 768px) {
+  .login-page {
+    padding: 0;
+  }
+  .login-container {
+    min-height: 100vh;
+    height: auto;
+    border-radius: 0;
+  }
+  .travel-content {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    padding: 50px 30px 30px;
+  }
+  .travel-content h1 {
+    font-size: 48px;
+  }
+  .travel-content h3 {
+    font-size: 18px;
+  }
+  .travel-content p {
+    font-size: 14px;
+  }
+  .login-card {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: calc(100% - 40px);
+    max-width: none;
+    margin: 30px auto 50px;
+    padding: 35px 25px;
+    min-height: auto;
+  }
+}
+@media (max-width: 480px) {
+  .travel-content {
+    padding: 35px 25px 10px;
+  }
+  .travel-content h1 {
+    font-size: 40px;
+  }
+  .travel-logo {
+    font-size: 25px;
+  }
+  .login-card {
+    width: calc(100% - 30px);
+    padding: 30px 20px;
+    border-radius: 25px;
+  }
+}

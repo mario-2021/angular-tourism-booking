@@ -1,0 +1,84 @@
+<div class="login-page">
+  <div class="login-container">
+    <div class="login-background"></div>
+    <div class="login-overlay"></div>
+    <div class="travel-content">
+      <div class="travel-logo">
+        <span class="logo-icon">
+          ✈
+        </span>
+        <span>
+          TRAVEL
+        </span>
+      </div>
+      <h1>
+        EXPLORE<br>
+        HORIZONS
+      </h1>
+      <h3>
+        Where Your Dream Destinations<br>
+        Become Reality.
+      </h3>
+      <p>
+        Embark on a journey where every corner<br>
+        of the world is within your reach.
+      </p>
+    </div>
+
+    <div class="login-card">
+      <div class="form-group">
+        <label for="email">
+          Email
+        </label>
+        <div class="input-wrapper">
+          <input id="email" type="email" name="email" [(ngModel)]="email" placeholder="Enter your email" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="password">
+          Password
+        </label>
+        <div class="input-wrapper">
+          <input [type]="showPassword ? 'text' : 'password'" id="password" name="password" [(ngModel)]="password"
+            placeholder="Enter your password" required>
+          <button type="button" class="password-toggle" (click)="togglePassword()">
+            <i class="bi" [class.bi-eye]="!showPassword" [class.bi-eye-slash]="showPassword"></i>
+          </button>
+        </div>
+      </div>
+      <div class="forgot-password">
+        <a href="#">
+          Forgot password?
+        </a>
+      </div>
+      <button type="button" class="sign-in-btn" (click)="login()">
+        SIGN IN
+      </button>
+      <div class="or-divider">
+        <span></span>
+        <strong>
+          or
+        </strong>
+        <span></span>
+      </div>
+
+      <button type="button" class="google-login">
+        <span class="google-logo">
+          G
+        </span>
+        <span>
+          Sign in with Google
+        </span>
+      </button>
+
+      <div class="register-text">
+        <span>
+          Are you new?
+        </span>
+        <a routerLink="/register">
+          Create an Account
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

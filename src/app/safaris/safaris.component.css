@@ -1,0 +1,26 @@
+.safaris .cruiseH1 {
+  text-shadow: 5px 5px 10px black;
+}
+.safaris .uk-overlay-default {
+  background: rgba(255, 255, 255, 0.5);
+}
+.safarisinfo .card:hover {
+  border: 1px solid #273f4f;
+  box-shadow: 5px 5px 2px 2px #273f4f;
+  transition: 2s;
+  -webkit-transition: 2s;
+  -moz-transition: 2s;
+  -ms-transition: 2s;
+  -o-transition: 2s;
+}
+.card .card-img-top {
+  height: 200px;
+}
+.safarisinfo .card .details .detailsBtn {
+  background-color: #273f4f;
+  border-color: #273f4f;
+  font-weight: 400;
+}
+.safarisinfo .card .details .detailsBtn:hover {
+  background-color: #fe7743;
+}

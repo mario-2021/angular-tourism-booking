@@ -1,0 +1,173 @@
+.homeGallery {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0;
+}
+.homeImg,
+.homeImgInner,
+.carousel-item {
+  width: 100%;
+  height: 780px;
+}
+.imgUrl {
+  width: 100%;
+  height: 780px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+.homeGallery::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.65),
+    rgba(0, 0, 0, 0.05) 55%,
+    rgba(0, 0, 0, 0.15)
+  );
+  pointer-events: none;
+}
+.homeHead {
+  z-index: 5;
+  bottom: 50px !important;
+  max-width: 850px;
+  color: white;
+}
+.homeHead h3 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.35;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+}
+.homeImg .carousel-control-prev,
+.homeImg .carousel-control-next {
+  z-index: 10;
+  width: 60px;
+  height: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0 25px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+.homeImg .carousel-control-prev:hover,
+.homeImg .carousel-control-next:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+.homeImg .carousel-control-prev-icon,
+.homeImg .carousel-control-next-icon {
+  width: 25px;
+  height: 25px;
+}
+
+.imgBtn {
+  width: 50px;
+  height: 50px;
+  left: 30px;
+}
+span {
+  background-color: #fe7743;
+  border: 1px solid #273f4f;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+.homeHead {
+  background-color: hsl(207deg 86% 75% / 50%);
+  margin: 15px 0;
+  padding: 5px;
+  bottom: 10%;
+  opacity: 0.6;
+  width: 70%;
+}
+.homeHead:hover {
+  opacity: 1;
+}
+.homeHead h3 {
+  color: #efeeea;
+}
+.tripDetails {
+  opacity: 0.6;
+}
+.tripDetails:hover {
+  opacity: 1;
+}
+.tripImg {
+  height: 300px;
+  border: 2px solid rgb(0, 0, 0);
+}
+.tripImg.right {
+  border-top-left-radius: 100px;
+  border-bottom-right-radius: 100px;
+  border-top-right-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+.tripImg.left {
+  border-top-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+  border-top-right-radius: 100px;
+  border-bottom-left-radius: 100px;
+}
+.tripImg:hover {
+  box-shadow: 5px 5px 15px 3px hsl(0deg 0% 0% / 50%);
+}
+.tripDetails p,
+.tripDetails h2 {
+  color: black;
+  font-weight: 600;
+}
+.tripDetails p {
+  font-size: 25px;
+}
+.tripDetails hr {
+  border: 5px solid #273f4f;
+  border-radius: 15px;
+  -webkit-border-radius: 15px;
+  -moz-border-radius: 15px;
+  -ms-border-radius: 15px;
+  -o-border-radius: 15px;
+}
+.tripDetails .click {
+  background-color: #273f4f;
+  display: inline-block;
+  margin: 10px 50px 50px;
+  padding: 15px;
+  border: 1px solid #273f4f;
+  border-radius: 30px;
+  color: white;
+  font-size: 25px;
+  box-shadow: 5px 5px 15px 5px black;
+}
+.tripDetails .click:hover {
+  font-size: 30px;
+  margin-bottom: 30px;
+  box-shadow: inset -5px -5px 15px 5px black;
+  transform: translate(30px);
+  transition: 1s ease-in-out;
+}
+@media (max-width: 767.98px) {
+  .homeGallery {
+    height: 500px;
+  }
+  .homeImg,
+  .homeImgInner,
+  .carousel-item {
+    height: 500px;
+  }
+  .imgUrl {
+    width: 100%;
+    height: 500px;
+    object-fit: fill;
+    object-position: center;
+    background-color: #dff0f3;
+  }
+  .homeHead {
+    display: none !important;
+  }
+}

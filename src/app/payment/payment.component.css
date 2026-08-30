@@ -1,0 +1,588 @@
+:host {
+  display: block;
+  --primary: #078b92;
+  --primary-dark: #006d73;
+  --dark: #092b49;
+  --text: #1d2d3f;
+  --muted: #667085;
+  --border: #e1e7eb;
+  --light: #f5f9fa;
+}
+.payment-hero {
+  position: relative;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background-image: url("/assets/Images/payment/payment1.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 25, 45, 0.78),
+    rgba(0, 25, 45, 0.25)
+  );
+}
+.hero-container {
+  position: relative;
+  z-index: 2;
+}
+.hero-content h1 {
+  margin: 0 0 15px;
+  font-size: 48px;
+  font-weight: 700;
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+}
+.breadcrumb i {
+  font-size: 11px;
+}
+.breadcrumb strong {
+  color: #ffc62a;
+}
+.payment-section {
+  padding: 45px 0 35px;
+}
+.payment-section > .container {
+  max-width: 1180px;
+}
+.payment-card,
+.summary-card {
+  height: 100%;
+  padding: 26px;
+  background: #fff;
+  border: 1px solid #edf1f3;
+  border-radius: 16px;
+  box-shadow: 0 6px 25px rgba(9, 43, 73, 0.06);
+}
+.payment-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.title-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 11px;
+  font-size: 21px;
+}
+.title-content {
+  min-width: 0;
+}
+.payment-title h2 {
+  margin: 0;
+  color: var(--dark);
+  font-size: 22px;
+  font-weight: 700;
+}
+.payment-title p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.payment-title p i {
+  color: var(--primary);
+}
+.payment-card > hr,
+.summary-card > hr {
+  margin: 0 0 22px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  opacity: 1;
+}
+.form-group {
+  margin-bottom: 17px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 600;
+}
+.input-wrapper {
+  position: relative;
+}
+.input-wrapper input {
+  width: 100%;
+  height: 46px;
+  padding: 0 15px 0 42px;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.input-wrapper input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(7, 139, 146, 0.08);
+}
+.input-wrapper > i:first-child {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  z-index: 2;
+  color: #7b8794;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.card-brands {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transform: translateY(-50%);
+}
+.card-brand {
+  width: 38px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e1e6ea;
+  border-radius: 4px;
+}
+.card-brand span {
+  display: block;
+}
+.visa-brand {
+  color: #1434cb;
+  font-size: 13px;
+  font-weight: 900;
+  font-style: italic;
+}
+.mastercard-brand {
+  position: relative;
+}
+.mastercard-brand .mc-circle {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+}
+.mastercard-brand .mc-red {
+  left: 7px;
+  background: #eb001b;
+}
+.mastercard-brand .mc-orange {
+  right: 7px;
+  background: #f79e1b;
+}
+.amex-brand {
+  color: #1677d2;
+  font-size: 8px;
+  font-weight: 800;
+}
+.cvv-help {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  color: #8a96a0;
+  transform: translateY(-50%);
+  cursor: help;
+}
+.save-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 17px;
+}
+.save-card input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+.save-card label {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 400;
+}
+.btn-pay {
+  width: 100%;
+  height: 50px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-pay:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(7, 139, 146, 0.22);
+}
+.payment-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 14px 0 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+.payment-note i {
+  color: var(--primary);
+}
+.accepted {
+  margin-top: 5px;
+}
+.accepted-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.accepted-title span {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.accepted-title strong {
+  flex-shrink: 0;
+  color: #7a8792;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.payment-methods {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+.payment-logo {
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  overflow: hidden;
+}
+
+.payment-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.payment-logo img[alt="Visa"] {
+  transform: scale(1.5);
+}
+
+.payment-logo img[alt="Mastercard"] {
+  transform: scale(1.05);
+}
+
+.payment-logo img[alt="American Express"] {
+  transform: scale(1.35);
+}
+
+.payment-logo img[alt="Mada"] {
+  transform: scale(1.4);
+}
+
+.payment-logo img[alt="PayPal"] {
+  transform: scale(1.3);
+}
+.secure-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 13px 14px;
+  background: #f1fafa;
+  border: 1px solid #d8eeee;
+  border-radius: 9px;
+}
+.secure-box > i {
+  flex: 0 0 auto;
+  color: var(--primary);
+  font-size: 23px;
+}
+.secure-box strong {
+  display: block;
+  color: var(--dark);
+  font-size: 13px;
+}
+.secure-box p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.summary-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+.summary-title > i {
+  color: var(--primary);
+  font-size: 24px;
+}
+.summary-title h2 {
+  margin: 0;
+  color: var(--dark);
+  font-size: 21px;
+  font-weight: 700;
+}
+.booking-image {
+  width: 100%;
+  height: 260px;
+  display: block;
+  margin-bottom: 16px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.summary-card h3 {
+  margin: 0 0 17px;
+  color: var(--dark);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.booking-info {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.booking-info div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 13px;
+}
+.booking-info i {
+  width: 20px;
+  flex: 0 0 20px;
+  color: var(--primary);
+  font-size: 16px;
+  text-align: center;
+}
+.free-child {
+  margin-left: 4px;
+  padding: 2px 6px;
+  background: #eaf8f8;
+  border-radius: 5px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+}
+.total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 17px 0;
+}
+.total-row strong:first-child {
+  color: var(--dark);
+  font-size: 15px;
+}
+.total-row strong:last-child {
+  color: var(--primary);
+  font-size: 24px;
+}
+.cancellation-box {
+  display: flex;
+  gap: 11px;
+  padding: 13px;
+  background: #f1fafa;
+  border: 1px solid #d8eeee;
+  border-radius: 9px;
+}
+.cancellation-box > i {
+  flex: 0 0 auto;
+  color: var(--primary);
+  font-size: 23px;
+}
+.cancellation-box strong {
+  color: var(--dark);
+  font-size: 13px;
+}
+.cancellation-box p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.features-card {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 22px;
+  padding: 18px 5px;
+  background: #fff;
+  border: 1px solid #edf1f3;
+  border-radius: 16px;
+  box-shadow: 0 6px 25px rgba(9, 43, 73, 0.05);
+}
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px;
+  border-right: 1px solid var(--border);
+}
+.feature:last-child {
+  border-right: 0;
+}
+.feature > i {
+  flex: 0 0 auto;
+  color: var(--primary);
+  font-size: 27px;
+}
+.feature strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--dark);
+  font-size: 13px;
+}
+.feature span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.footer {
+  margin-top: 0;
+  padding: 50px 0 0;
+  background: #00636a;
+  color: #fff;
+}
+.footer h3 {
+  margin-bottom: 0;
+  font-size: 23px;
+}
+.footer small {
+  color: #ffc62a;
+}
+.footer h5 {
+  margin-bottom: 18px;
+  font-size: 16px;
+}
+.footer a {
+  display: block;
+  margin-bottom: 9px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+.footer a:hover {
+  color: #ffc62a;
+}
+.footer p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.footer p i {
+  width: 25px;
+  color: #ffc62a;
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 35px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+}
+.footer-bottom a {
+  display: inline;
+  margin: 0 8px;
+}
+@media (max-width: 991px) {
+  .payment-hero {
+    min-height: 240px;
+  }
+  .hero-content h1 {
+    font-size: 40px;
+  }
+  .features-card {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+  .feature {
+    min-height: 70px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .feature:nth-child(odd) {
+    border-right: 1px solid var(--border);
+  }
+  .feature:nth-child(3),
+  .feature:nth-child(4) {
+    border-bottom: 0;
+  }
+}
+@media (max-width: 767px) {
+  .payment-section {
+    padding: 30px 0;
+  }
+  .payment-card,
+  .summary-card {
+    padding: 20px;
+  }
+  .hero-content h1 {
+    font-size: 34px;
+  }
+  .card-brands {
+    display: none;
+  }
+  .payment-methods {
+    gap: 7px;
+  }
+  .features-card {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+  .feature {
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--border);
+  }
+  .feature:last-child {
+    border-bottom: 0;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  @media (max-width: 575px) {
+    .payment-methods {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
